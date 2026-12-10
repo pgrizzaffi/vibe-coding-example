@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Playwright: Run tests",
+      "type": "npm",
+      "script": "test",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Playwright: Run tests headed",
+      "type": "npm",
+      "script": "test:headed",
+      "problemMatcher": []
+    },
+    {
+      "label": "Playwright: Open UI",
+      "type": "npm",
+      "script": "test:ui",
+      "problemMatcher": []
+    },
+    {
+      "label": "TypeScript: Type check",
+      "type": "npm",
+      "script": "typecheck",
+      "group": "build",
+      "problemMatcher": "$tsc"
+    }
+  ]
+}
