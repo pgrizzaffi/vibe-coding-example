@@ -10,7 +10,6 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node"],
   },
   "include": [
     "playwright.config.ts",
