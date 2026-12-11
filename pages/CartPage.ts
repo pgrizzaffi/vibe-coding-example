@@ -25,14 +25,34 @@ export class CartPage {
     }
   }
 
-  async getProductNames(): Promise<string[]> {
+  async getProductNames(expectedCount: number): Promise<string[]> {
     try {
-      await this.cartItems.first().waitFor({ state: "visible" });
-      return await this.cartItems.getByTestId("inventory-item-name").allTextContents();
+      await expect(this.cartItems).toHaveCount(expectedCount);
+
+      let names: string[] = [];
+      await expect
+        .poll(
+          async () => {
+            names = await this.cartItems
+              .getByTestId("inventory-item-name")
+              .allTextContents();
+
+            return (
+              names.length === expectedCount &&
+              names.every((name) => name.trim().length > 0)
+            );
+          },
+          {
+            message: `Expected: ${expectedCount} non-empty cart product names. Actual: cart names were incomplete.`,
+          },
+        )
+        .toBe(true);
+
+      return names;
     } catch (error) {
       throw createPageObjectError(
         "CartPage.getProductNames",
-        "cart product names to be visible",
+        `${expectedCount} non-empty cart product names to be visible`,
         "the cart product list could not be read",
         error,
       );

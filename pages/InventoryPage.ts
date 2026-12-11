@@ -27,14 +27,34 @@ export class InventoryPage {
     ).toHaveURL(/\/inventory\.html$/);
   }
 
-  async getProductNames(): Promise<string[]> {
+  async getProductNames(expectedCount: number): Promise<string[]> {
     try {
-      await this.inventoryItems.first().waitFor({ state: "visible" });
-      return await this.inventoryItems.getByTestId("inventory-item-name").allTextContents();
+      await expect(this.inventoryItems).toHaveCount(expectedCount);
+
+      let names: string[] = [];
+      await expect
+        .poll(
+          async () => {
+            names = await this.inventoryItems
+              .getByTestId("inventory-item-name")
+              .allTextContents();
+
+            return (
+              names.length === expectedCount &&
+              names.every((name) => name.trim().length > 0)
+            );
+          },
+          {
+            message: `Expected: ${expectedCount} non-empty inventory product names. Actual: inventory names were incomplete.`,
+          },
+        )
+        .toBe(true);
+
+      return names;
     } catch (error) {
       throw createPageObjectError(
         "InventoryPage.getProductNames",
-        "inventory product names to be visible",
+        `${expectedCount} non-empty inventory product names to be visible`,
         "the inventory product list could not be read",
         error,
       );
@@ -54,18 +74,11 @@ export class InventoryPage {
     }
   }
 
-  async getCartCount(): Promise<number> {
-    try {
-      const count = await this.cartBadge.textContent();
-      return Number(count);
-    } catch (error) {
-      throw createPageObjectError(
-        "InventoryPage.getCartCount",
-        "a numeric cart badge count",
-        "the cart badge count could not be read",
-        error,
-      );
-    }
+  async expectCartCount(count: number): Promise<void> {
+    await expect(
+      this.cartBadge,
+      `Expected: cart badge count to be ${count}. Actual: the cart badge count differed.`,
+    ).toHaveText(String(count));
   }
 
   async openCart(): Promise<void> {
@@ -85,6 +98,7 @@ export class InventoryPage {
   async sortByPriceLowToHigh(): Promise<void> {
     try {
       await this.productSortSelect.selectOption("lohi");
+      await expect(this.productSortSelect).toHaveValue("lohi");
     } catch (error) {
       throw createPageObjectError(
         "InventoryPage.sortByPriceLowToHigh",
@@ -95,18 +109,32 @@ export class InventoryPage {
     }
   }
 
-  async getProductPrices(): Promise<number[]> {
+  async getProductPrices(expectedCount: number): Promise<number[]> {
     try {
-      await this.inventoryItems.first().waitFor({ state: "visible" });
-      const priceTexts = await this.inventoryItems
-        .getByTestId("inventory-item-price")
-        .allTextContents();
+      await expect(this.inventoryItems).toHaveCount(expectedCount);
 
-      return priceTexts.map((price) => Number(price.replace("$", "")));
+      let prices: number[] = [];
+      await expect
+        .poll(
+          async () => {
+            const priceTexts = await this.inventoryItems
+              .getByTestId("inventory-item-price")
+              .allTextContents();
+            prices = priceTexts.map((price) => Number(price.replace("$", "")));
+
+            return prices.length === expectedCount && prices.every(Number.isFinite);
+          },
+          {
+            message: `Expected: ${expectedCount} finite numeric product prices. Actual: product prices were incomplete or invalid.`,
+          },
+        )
+        .toBe(true);
+
+      return prices;
     } catch (error) {
       throw createPageObjectError(
         "InventoryPage.getProductPrices",
-        "numeric product prices to be visible",
+        `${expectedCount} finite numeric product prices to be visible`,
         "the product prices could not be read",
         error,
       );

@@ -1,10 +1,11 @@
-import { test, expect } from "../fixtures/base-fixture";
+import { test, expect, type TestParameters } from "../fixtures/base-fixture";
 import { getValidCredentials } from "../test-data/credentials";
+import { inventoryProductNames } from "../test-data/products";
 
 test("sorts products by price from low to high", async ({
   loginPage,
   inventoryPage,
-}) => {
+}: Pick<TestParameters, "loginPage" | "inventoryPage">) => {
   const credentials = getValidCredentials();
 
   await loginPage.open();
@@ -12,15 +13,19 @@ test("sorts products by price from low to high", async ({
   await inventoryPage.expectInventoryPage();
 
   await inventoryPage.sortByPriceLowToHigh();
-  const actualPrices = await inventoryPage.getProductPrices();
-  const sortedPrices = [...actualPrices].sort((left, right) => left - right);
+  await expect
+    .poll<boolean>(
+      async (): Promise<boolean> => {
+        const prices = await inventoryPage.getProductPrices(inventoryProductNames.length);
 
-  expect(
-    actualPrices.every(Number.isFinite),
-    `Expected: all product prices to be finite numbers. Actual: ${JSON.stringify(actualPrices)}.`,
-  ).toBe(true);
-  expect(
-    actualPrices,
-    `Expected: prices in ascending numeric order ${JSON.stringify(sortedPrices)}. Actual: ${JSON.stringify(actualPrices)}.`,
-  ).toEqual(sortedPrices);
+        return prices.every(
+          (price, index) => index === 0 || prices[index - 1]! <= price,
+        );
+      },
+      {
+        message:
+          "Expected: product prices to be in ascending numeric order. Actual: the displayed prices were not sorted.",
+      },
+    )
+    .toBe(true);
 });

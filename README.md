@@ -64,6 +64,13 @@ Additional commands:
 - `npm run test:debug` - run in debug mode
 - `npm run test:report` - open the HTML report
 - `npm run typecheck` - validate TypeScript without emitting files
+- `npm test -- --repeat-each=3` - run every test three times for repeatability validation
+
+## Reliability
+
+Tests use Playwright's locator assertions and polling instead of fixed sleeps. Inventory and cart data are verified for expected counts and completeness before assertions, and UI state changes such as cart counts and sorting are awaited automatically.
+
+Test fixture parameters are explicitly typed, and the project contains no `any` types.
 
 ## Configuration and artifacts
 

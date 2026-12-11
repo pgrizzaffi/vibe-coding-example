@@ -1,4 +1,4 @@
-import { test, expect } from "../fixtures/base-fixture";
+import { test, expect, type TestParameters } from "../fixtures/base-fixture";
 import { getValidCredentials } from "../test-data/credentials";
 import { products } from "../test-data/products";
 
@@ -6,7 +6,7 @@ test("adds two products, removes one, and verifies the remaining cart item", asy
   loginPage,
   inventoryPage,
   cartPage,
-}) => {
+}: Pick<TestParameters, "loginPage" | "inventoryPage" | "cartPage">) => {
   const credentials = getValidCredentials();
 
   await loginPage.open();
@@ -16,17 +16,13 @@ test("adds two products, removes one, and verifies the remaining cart item", asy
   await inventoryPage.addProduct(products.backpack);
   await inventoryPage.addProduct(products.bikeLight);
 
-  const actualCartCount = await inventoryPage.getCartCount();
-  expect(
-    actualCartCount,
-    `Expected: cart count 2. Actual: cart count ${actualCartCount}.`,
-  ).toBe(2);
+  await inventoryPage.expectCartCount(2);
 
   await inventoryPage.openCart();
   await cartPage.removeProduct(products.bikeLight);
   await cartPage.expectCartCount(1);
 
-  const actualCartProducts = await cartPage.getProductNames();
+  const actualCartProducts = await cartPage.getProductNames(1);
   expect(
     actualCartProducts,
     `Expected: cart products ["${products.backpack}"]. Actual: ${JSON.stringify(actualCartProducts)}.`,

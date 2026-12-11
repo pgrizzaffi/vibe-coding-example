@@ -3,14 +3,14 @@ import { CartPage } from "../pages/CartPage";
 import { InventoryPage } from "../pages/InventoryPage";
 import { LoginPage } from "../pages/LoginPage";
 
-type PageObjectFixtures = {
+export type TestParameters = {
   acceptPasswordChangeDialogs: void;
   loginPage: LoginPage;
   inventoryPage: InventoryPage;
   cartPage: CartPage;
 };
 
-export const test = base.extend<PageObjectFixtures>({
+export const test = base.extend<TestParameters>({
   acceptPasswordChangeDialogs: [
     async ({ page }, use) => {
       const acceptDialog = async (dialog: Dialog) => {
