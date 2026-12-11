@@ -74,4 +74,4 @@ Test fixture parameters are explicitly typed, and the project contains no `any` 
 
 ## Configuration and artifacts
 
-The test configuration uses the `SAUCE_DEMO_BASE_URL` value from `.env`, falling back to the public Sauce Demo URL. Failure retries retain traces, screenshots, and videos in `test-results/`. HTML reports are written to `playwright-report/`.
+The test configuration uses the `SAUCE_DEMO_BASE_URL` value from `.env`, falling back to the public Sauce Demo URL. Traces, screenshots, and videos are retained for every test run in `test-results/`, including successful runs. HTML reports are written to `playwright-report/`.
