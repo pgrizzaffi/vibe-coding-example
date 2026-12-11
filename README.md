@@ -79,3 +79,5 @@ The repository includes a [Playwright test automation skill](./.github/skills/pl
 ## Configuration and artifacts
 
 The test configuration uses the `SAUCE_DEMO_BASE_URL` value from `.env`, falling back to the public Sauce Demo URL. Traces, screenshots, and videos are retained for every test run in `test-results/`, including successful runs. HTML reports are written to `playwright-report/`.
+
+The InitialPrompt.txt file contains the initial prompt used to create the code before any evolution.

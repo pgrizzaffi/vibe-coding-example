@@ -22,13 +22,9 @@ The initial implementation used an immediate cart-count read that could race the
 ## Scaling across teams
 
 - Standardize a repository skill that defines project structure, locators, assertions, error context, and validation expectations.
-- Provide reusable page objects and fixtures so teams can extend automation without duplicating browser interactions.
-- Keep credentials and environment-specific values in `.env` and commit only safe `.env.example` templates.
 - Enforce shared quality gates such as strict TypeScript checks, repeated test runs, and artifact retention in CI.
-- Use consistent naming, test-data constants, contextual failure messages, and review practices across repositories.
 - Add execution of test scripts to the development pipeline, gating on their results.
-- Once in the pipeline, use a pipeline-appropriate secure storage mechanism for credentials an other sensitve data.
-- Evolve to ephemeral environments to reduce intermittent failures due to resource conflicts.
+- Once in the pipeline, use a pipeline-appropriate secure storage mechanism for credentials an other sensitve data. Evolve to ephemeral environments to reduce intermittent failures due to resource conflicts.
 - Use existing or create new dashboard information to not only report raw results but also to assess and report risks
 
 ## AI artifacts created

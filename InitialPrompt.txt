@@ -1,0 +1,28 @@
+I'm an automation architect who is creating a new git repo to build a initial set of automated test scripts
+for https://www.saucedemo.com/ The website already exists.
+
+Using Playwright and TypeScript I want the following scenarios tested
+1. Successful login: Log in and verify the inventory page and products.
+2. Cart workflow: Add “Sauce Labs Backpack” and “Sauce Labs Bike Light.” Verify the cart count is 2. Remove the bike
+light and verify only the backpack remains.
+3. Sorting: Sort products by Price (low to high) and verify prices are in ascending numeric order.
+4. Invalid login: Use an incorrect password and verify login is rejected with an error message.
+
+Framework and test script requirements:
+- Framework: Separate tests, reusable interactions, configuration, and test data; use stable locators, meaningful
+assertions, and independent tests.
+- Avoid fixed sleeps as the primary synchronization method
+- capture trace and screenshot on failure or retry
+- do not hard-coded local paths or store sensitive information in the repo
+- Locators are reusable across test scripts; consider using the page model for abstraction, encapsulation, and reuse
+- Use descriptive names for classes, methods, and variables
+- When logging and reporting errors, minimum info is expected data, actual data, and error (if any)
+- error messages include context info in addition to raw failure. For example, an error message
+caused by an element that's not found should not only include the non-found locator, it should include the locator method name
+that could not be found
+- Follow generally established coding standards for Playwright and TypeScript
+- If a script is presented with a popup regarding changing password, click OK and continue.
+
+Create the code in the C:\source\repos\vibe-coding-example directory
+Update the gitignore file so that is appropriate for use with typescript and playwright.
+Create files necessary to run the tests both from VS Code, powershell, and bash.
